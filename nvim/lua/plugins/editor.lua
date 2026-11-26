@@ -1,5 +1,5 @@
 return {
-  "telescope.nvim",
+  "nvim-telescope/telescope.nvim",
 
   dependencies = {
     "nvim-telescope/telescope-file-browser.nvim",
@@ -9,9 +9,25 @@ return {
     {
       ";f",
       function()
-        require("telescope.builtin").find_files({
-          cwd = require("lazy.core.config").options.root,
+        local builtin = require("telescope.builtin")
+        builtin.find_files({
+          no_ignore = false,
+          hidden = true,
         })
+      end,
+    },
+    {
+      ";r",
+      function()
+        local builtin = require("telescope.builtin")
+        builtin.live_grep()
+      end,
+    },
+    {
+      "\\\\",
+      function()
+        local builtin = require("telescope.builtin")
+        builtin.buffers()
       end,
     },
     {

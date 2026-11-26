@@ -1,53 +1,43 @@
-local map = vim.keymap.set
+local keymap = vim.keymap.set
+local opts = { noremap = true, silent = true }
 
--- Telescope: Navigation
-map("n", ";f", function()
-  require("telescope.builtin").find_files()
-end, { desc = "Find Files" })
+-- Increment/Decrement
+keymap("n", "+", "<C-a>")
+keymap("n", "-", "<C-x>")
 
-map("n", ";b", function()
-  require("telescope.builtin").buffers()
-end, { desc = "Find Buffers" })
+-- Delete a word backwards
+keymap("n", "dw", "vb_d")
 
--- Save
-map("n", ";w", "<cmd>write<cr>", { desc = "Save File" })
+-- New tab
+keymap("n", "te", "tabedit", opts)
 
--- Undo / Redo
-map("n", ";u", "u", { desc = "Undo" })
-map("n", ";U", "<C-r>", { desc = "Redo" })
+-- Split Window
+keymap("n", "ss", ":split<Return>", opts)
+keymap("n", "sv", ":vsplit<Return>", opts)
+
+-- Move between Windows
+keymap("n", "sh", "<C-w>h", opts)
+keymap("n", "sk", "<C-w>k", opts)
+keymap("n", "sl", "<C-w>l", opts)
+keymap("n", "sj", "<C-w>j", opts)
 
 -- Comment
-map("n", ";c", "gcc", {
+keymap("n", ";c", "gcc", {
   remap = true,
   desc = "Comment Line",
 })
 
-map("x", ";c", "gc", {
-  remap = true,
-  desc = "Comment Selection",
-})
-
 -- Go to Definition
-map("n", ";d", vim.lsp.buf.definition, {
+keymap("n", ";d", vim.lsp.buf.definition, {
   desc = "Go to Definition",
 })
 
 -- Rename Symbol
-map("n", ";r", vim.lsp.buf.rename, {
+keymap("n", "sr", vim.lsp.buf.rename, {
   desc = "Rename Symbol",
 })
 
 -- Code Action
-map({ "n", "x" }, ";a", vim.lsp.buf.code_action, {
+keymap({ "n", "x" }, ";a", vim.lsp.buf.code_action, {
   desc = "Code Action",
-})
-
--- Line Diagnostics
-map("n", ";e", vim.diagnostic.open_float, {
-  desc = "Line Diagnostics",
-})
-
--- Comma repeats the last f/F/t/T motion
-map({ "n", "x" }, ",", ";", {
-  desc = "Repeat f/t Motion",
 })
