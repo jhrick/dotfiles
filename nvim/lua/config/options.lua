@@ -25,7 +25,8 @@ opt.wrap = false
 opt.scrolloff = 8
 opt.sidescrolloff = 8
 
-g.lazyvim_picker = "telescope"
+g.loaded_netrw = 1
+g.loaded_netrwPlugin = 1
 
 opt.fillchars = {
   eob = " ",
